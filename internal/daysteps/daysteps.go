@@ -45,7 +45,7 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 	ds.Duration = duration
 
 	return nil
-}gi
+}
 
 func (ds DaySteps) ActionInfo() (string, error) {
 	distance := spentenergy.Distance(ds.Steps, ds.Height)
