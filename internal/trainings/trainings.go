@@ -18,6 +18,10 @@ type Training struct {
 	personaldata.Personal
 }
 
+func (t Training) Print() {
+	t.Personal.Print()
+}
+
 func (t *Training) Parse(datastring string) (err error) {
 	slice := strings.Split(datastring, ",")
 

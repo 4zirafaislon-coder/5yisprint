@@ -12,10 +12,13 @@ import (
 )
 
 type DaySteps struct {
-	Steps        int
-	TrainingType string
-	Duration     time.Duration
+	Steps    int
+	Duration time.Duration
 	personaldata.Personal
+}
+
+func (ds DaySteps) Print() {
+	ds.Personal.Print()
 }
 
 func (ds *DaySteps) Parse(datastring string) (err error) {
@@ -45,29 +48,17 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 }
 
 func (ds DaySteps) ActionInfo() (string, error) {
-
 	distance := spentenergy.Distance(ds.Steps, ds.Height)
 
-	var calories float64
-	var err error
-
-	switch ds.TrainingType {
-	case "Бег":
-		calories, err = spentenergy.RunningSpentCalories(ds.Steps, ds.Weight, ds.Height, ds.Duration)
-	case "Ходьба":
-		calories, err = spentenergy.WalkingSpentCalories(ds.Steps, ds.Weight, ds.Height, ds.Duration)
-	default:
-		return "", errors.New("неизвестный тип тренировки")
-	}
-
+	calories, err := spentenergy.WalkingSpentCalories(ds.Steps, ds.Weight, ds.Height, ds.Duration)
 	if err != nil {
 		return "", err
 	}
+
 	info := fmt.Sprintf("Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.\n",
 		ds.Steps,
 		distance,
 		calories)
 
 	return info, nil
-
 }
